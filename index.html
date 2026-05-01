@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milkwood Farms — Pure Dairy, Naturally</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --cream2: #FFF0DC;
+    --brown: #5C3A1E;
+    --brown2: #8B5E3C;
+    --gold: #D4A853;
+    --gold2: #E8C47A;
+    --green: #3A5C2E;
+    --green2: #5C8C4A;
+    --text: #2C1A0E;
+    --muted: #7A5C44;
+    --white: #FFFFFF;
+    --shadow: rgba(92,58,30,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(255,248,240,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,168,83,0.25);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px var(--shadow); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--brown);
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--brown); }
+
+  .nav-actions { display: flex; align-items: center; gap: 1rem; }
+
+  .cart-btn {
+    background: var(--brown);
+    color: var(--cream);
+    border: none; cursor: pointer;
+    padding: 0.55rem 1.3rem;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cart-btn:hover { background: var(--brown2); transform: translateY(-1px); }
+  .cart-count {
+    background: var(--gold);
+    color: var(--brown);
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+  }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--brown); border-radius: 2px; transition: all 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream2) 100%);
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -120px; top: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(212,168,83,0.18) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: -100px; bottom: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(58,92,46,0.08) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+
+  .hero-content {
+    max-width: 560px;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,168,83,0.15);
+    border: 1px solid rgba(212,168,83,0.4);
+    color: var(--brown2);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.15;
+    color: var(--brown);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    border: none; cursor: pointer;
+    font-size: 0.95rem; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--brown2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(92,58,30,0.25); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--brown);
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--brown);
+    cursor: pointer;
+    font-size: 0.95rem; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--brown); color: var(--cream); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: 45%; max-width: 580px;
+    animation: fadeLeft 1s ease 0.3s both;
+    z-index: 1;
+  }
+
+  .hero-visual svg { width: 100%; height: auto; }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(92,58,30,0.12);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--brown);
+    font-weight: 700;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--brown);
+    padding: 1rem 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    color: var(--gold2);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 1rem;
+    flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--gold); opacity: 0.5; }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 5%; }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--brown);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 480px;
+    font-weight: 300;
+  }
+
+  /* CATEGORIES */
+  .categories { background: var(--white); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .cat-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+  .cat-card:hover, .cat-card.active {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--shadow);
+    background: var(--cream2);
+  }
+  .cat-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    background: rgba(212,168,83,0.15);
+  }
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--brown);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .cat-count { font-size: 0.8rem; color: var(--muted); }
+
+  /* PRODUCTS */
+  .products-section { background: var(--cream); }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 1rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .filter-bar {
+    display: flex; gap: 0.65rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(92,58,30,0.2);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.85rem; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--brown); }
+  .filter-btn.active { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 1px solid rgba(92,58,30,0.08);
+    animation: fadeUp 0.6s ease both;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px var(--shadow);
+  }
+
+  .product-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--green);
+    color: #fff;
+    font-size: 0.7rem; font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.05em;
+  }
+  .product-badge.new { background: var(--gold); color: var(--brown); }
+  .product-badge.sale { background: #E53E3E; }
+
+  .product-wishlist {
+    position: absolute; top: 12px; right: 12px;
+    width: 34px; height: 34px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    border: 1px solid rgba(92,58,30,0.1);
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .product-wishlist:hover { transform: scale(1.1); }
+  .product-wishlist.liked { color: #E53E3E; }
+
+  .product-info { padding: 1.25rem 1.25rem 1.4rem; }
+  .product-category { font-size: 0.72rem; color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--brown);
+    margin-bottom: 0.35rem;
+    line-height: 1.3;
+  }
+  .product-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 1rem; font-weight: 300; }
+  .product-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--brown);
+    font-weight: 700;
+  }
+  .product-price .old-price { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+
+  .add-to-cart {
+    background: var(--brown);
+    color: var(--cream);
+    border: none; cursor: pointer;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .add-to-cart:hover { background: var(--gold); transform: scale(1.1); }
+  .add-to-cart.added { background: var(--green); }
+
+  .product-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 0.75rem; }
+  .stars { color: var(--gold); font-size: 0.8rem; }
+  .rating-count { font-size: 0.75rem; color: var(--muted); }
+
+  /* WHY US */
+  .why-section {
+    background: var(--brown);
+    color: var(--cream);
+  }
+  .why-section .section-title { color: var(--cream2); }
+  .why-section .section-tag { color: var(--gold2); }
+  .why-section .section-sub { color: rgba(255,248,240,0.65); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .why-card {
+    background: rgba(255,248,240,0.06);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid rgba(212,168,83,0.2);
+    transition: all 0.3s;
+  }
+  .why-card:hover { background: rgba(255,248,240,0.1); transform: translateY(-4px); }
+  .why-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .why-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--gold2); margin-bottom: 0.6rem; }
+  .why-text { font-size: 0.88rem; color: rgba(255,248,240,0.65); line-height: 1.65; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--cream2); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testi-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(92,58,30,0.08);
+    transition: transform 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+  .testi-text { font-size: 0.95rem; color: var(--muted); line-height: 1.75; font-weight: 300; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    background: rgba(212,168,83,0.2);
+    color: var(--brown);
+  }
+  .testi-name { font-weight: 500; font-size: 0.9rem; color: var(--brown); }
+  .testi-loc { font-size: 0.75rem; color: var(--muted); }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--green);
+    text-align: center;
+    padding: 5rem 5%;
+  }
+  .newsletter .section-tag { color: rgba(255,255,255,0.6); }
+  .newsletter .section-title { color: var(--white); }
+  .newsletter .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 2rem; }
+
+  .nl-form {
+    display: flex; max-width: 460px; margin: 0 auto; gap: 0.75rem;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .nl-input {
+    flex: 1; min-width: 220px;
+    padding: 0.85rem 1.3rem;
+    border-radius: 50px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+    outline: none;
+    transition: background 0.2s;
+  }
+  .nl-input::placeholder { color: rgba(255,255,255,0.5); }
+  .nl-input:focus { background: rgba(255,255,255,0.22); }
+  .nl-btn {
+    background: var(--gold);
+    color: var(--brown);
+    padding: 0.85rem 1.8rem;
+    border-radius: 50px;
+    border: none;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .nl-btn:hover { background: var(--gold2); transform: translateY(-1px); }
+  .nl-success { color: var(--gold2); font-size: 0.9rem; margin-top: 1rem; display: none; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    color: rgba(255,248,240,0.7);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { color: var(--cream2); margin-bottom: 1rem; display: flex; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; font-weight: 300; }
+  .footer-col h4 { font-family: 'Playfair Display', serif; color: var(--cream2); margin-bottom: 1rem; font-size: 1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a { color: rgba(255,248,240,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold2); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.8rem; }
+
+  /* CART SIDEBAR */
+  .cart-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1100;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed; right: 0; top: 0; bottom: 0;
+    width: min(420px, 95vw);
+    background: var(--cream);
+    z-index: 1101;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+    box-shadow: -8px 0 48px rgba(0,0,0,0.2);
+  }
+  .cart-sidebar.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(92,58,30,0.12);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-header h2 { font-family: 'Playfair Display', serif; color: var(--brown); font-size: 1.4rem; }
+  .close-cart {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(92,58,30,0.2);
+    background: none; cursor: pointer;
+    font-size: 1.2rem; color: var(--brown);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .close-cart:hover { background: var(--brown); color: var(--cream); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 1.25rem; }
+  .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+  .cart-empty div { font-size: 3rem; margin-bottom: 1rem; }
+
+  .cart-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem;
+    background: var(--white);
+    border-radius: 14px;
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(92,58,30,0.07);
+  }
+  .cart-item-emoji { font-size: 2.5rem; min-width: 48px; text-align: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 500; color: var(--brown); font-size: 0.92rem; margin-bottom: 4px; }
+  .cart-item-price { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1rem; }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  }
+  .qty-btn {
+    width: 26px; height: 26px;
+    border-radius: 50%; border: 1px solid rgba(92,58,30,0.2);
+    background: none; cursor: pointer;
+    font-size: 1rem; color: var(--brown);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .qty-btn:hover { background: var(--brown); color: var(--cream); }
+  .qty-num { font-size: 0.9rem; font-weight: 500; color: var(--brown); min-width: 20px; text-align: center; }
+
+  .remove-item { color: var(--muted); background: none; border: none; cursor: pointer; font-size: 0.8rem; margin-left: auto; align-self: flex-start; padding: 4px 8px; border-radius: 6px; transition: all 0.2s; }
+  .remove-item:hover { background: rgba(229,62,62,0.1); color: #E53E3E; }
+
+  .cart-footer { padding: 1.25rem; border-top: 1px solid rgba(92,58,30,0.12); }
+  .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .cart-total span:first-child { color: var(--muted); font-size: 0.9rem; }
+  .cart-total span:last-child { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--brown); font-weight: 700; }
+  .checkout-btn {
+    width: 100%;
+    background: var(--brown);
+    color: var(--cream);
+    padding: 1rem;
+    border-radius: 50px;
+    border: none; cursor: pointer;
+    font-size: 1rem; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .checkout-btn:hover { background: var(--brown2); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--brown);
+    color: var(--cream);
+    padding: 0.85rem 1.75rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    z-index: 2000;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1200;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    padding: 1rem;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 500px; width: 100%;
+    position: relative;
+    transform: scale(0.92);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-emoji { font-size: 5rem; text-align: center; margin-bottom: 1rem; }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--brown); margin-bottom: 0.5rem; }
+  .modal-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; font-weight: 300; }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(92,58,30,0.2); background: none; cursor: pointer; font-size: 1.2rem; color: var(--brown); display: flex; align-items: center; justify-content: center; }
+  .modal-close:hover { background: var(--brown); color: var(--cream); }
+  .modal-price { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 1rem; }
+  .modal-actions { display: flex; gap: 1rem; }
+  .modal-actions .btn-primary, .modal-actions .btn-secondary { flex: 1; text-align: center; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateY(-50%) translateX(40px); }
+    to { opacity: 1; transform: translateY(-50%) translateX(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+  .pop { animation: pop 0.3s ease; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 72px; left: 0; right: 0;
+      background: var(--cream);
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid rgba(92,58,30,0.12);
+      gap: 1.25rem;
+    }
+    .hamburger { display: flex; }
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">🥛 Milk<span>wood</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#categories">Products</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#why">Our Story</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#newsletter">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 100% Organic & Farm Fresh</div>
+    <h1>Pure Dairy,<br><em>Naturally</em> Crafted<br>with Love</h1>
+    <p>From our pasture-raised cows to your table — experience the richness of authentic dairy products, free from additives and full of wholesome goodness.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#why" class="btn-secondary">Our Farm Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years of farming</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50k+</div>
+        <div class="stat-label">Happy customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Organic certified</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background circle -->
+      <circle cx="250" cy="210" r="200" fill="rgba(212,168,83,0.10)"/>
+      <circle cx="250" cy="210" r="160" fill="rgba(212,168,83,0.07)"/>
+      <!-- Milk bottle big -->
+      <rect x="160" y="80" width="100" height="200" rx="20" fill="#FFF8F0" stroke="#D4A853" stroke-width="2"/>
+      <rect x="170" y="60" width="80" height="35" rx="10" fill="#FFF0DC" stroke="#D4A853" stroke-width="1.5"/>
+      <rect x="185" y="45" width="50" height="20" rx="8" fill="#D4A853"/>
+      <ellipse cx="210" cy="200" rx="35" ry="50" fill="rgba(212,168,83,0.15)"/>
+      <text x="210" y="185" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" fill="#8B5E3C">WHOLE</text>
+      <text x="210" y="200" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" fill="#8B5E3C">MILK</text>
+      <text x="210" y="215" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#7A5C44">1 Litre</text>
+      <!-- Cheese wedge -->
+      <polygon points="320,200 400,200 360,120" fill="#F5C842" stroke="#D4A853" stroke-width="1.5"/>
+      <polygon points="320,200 400,200 400,230 320,230" fill="#EFB830" stroke="#D4A853" stroke-width="1.5"/>
+      <circle cx="352" cy="180" r="5" fill="rgba(255,255,255,0.5)"/>
+      <circle cx="372" cy="165" r="4" fill="rgba(255,255,255,0.5)"/>
+      <circle cx="345" cy="165" r="3" fill="rgba(255,255,255,0.5)"/>
+      <!-- Butter block -->
+      <rect x="100" y="270" width="110" height="65" rx="8" fill="#FFD54F" stroke="#D4A853" stroke-width="1.5"/>
+      <rect x="108" y="278" width="94" height="49" rx="5" fill="rgba(255,255,255,0.3)"/>
+      <text x="155" y="308" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" fill="#5C3A1E">BUTTER</text>
+      <!-- Yogurt cup -->
+      <ellipse cx="360" cy="295" rx="45" ry="12" fill="#FFF8F0" stroke="#D4A853" stroke-width="1.5"/>
+      <path d="M315 295 Q315 360 360 360 Q405 360 405 295" fill="#FFF8F0" stroke="#D4A853" stroke-width="1.5"/>
+      <text x="360" y="338" text-anchor="middle" font-family="Playfair Display, serif" font-size="9" fill="#8B5E3C">YOGURT</text>
+      <!-- Leaf decorations -->
+      <ellipse cx="150" cy="100" rx="18" ry="8" fill="#5C8C4A" transform="rotate(-30 150 100)" opacity="0.7"/>
+      <ellipse cx="430" cy="160" rx="14" ry="6" fill="#5C8C4A" transform="rotate(20 430 160)" opacity="0.6"/>
+      <ellipse cx="120" cy="250" rx="12" ry="5" fill="#5C8C4A" transform="rotate(-15 120 250)" opacity="0.5"/>
+      <!-- Stars/dots -->
+      <circle cx="80" cy="140" r="4" fill="#D4A853" opacity="0.4"/>
+      <circle cx="440" cy="280" r="5" fill="#D4A853" opacity="0.35"/>
+      <circle cx="100" cy="320" r="3" fill="#D4A853" opacity="0.3"/>
+      <circle cx="420" cy="100" r="3" fill="#5C8C4A" opacity="0.4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-tag">Browse by Category</div>
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+    <h2 class="section-title">Our Dairy<br>Collection</h2>
+    <p class="section-sub">Hand-selected products from our certified organic farm. Every item is quality tested for freshness and nutrition.</p>
+  </div>
+  <div class="cat-grid reveal" id="catGrid"></div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">Fresh & Organic</div>
+      <h2 class="section-title">Featured Products</h2>
+    </div>
+    <div id="sortBox" style="display:flex;align-items:center;gap:0.5rem;">
+      <span style="font-size:0.85rem;color:var(--muted);">Sort:</span>
+      <select id="sortSelect" onchange="sortProducts()" style="border:1.5px solid rgba(92,58,30,0.2);background:var(--white);color:var(--brown);padding:0.4rem 0.8rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;outline:none;">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+  <div class="filter-bar" id="filterBar"></div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="section-tag">Why Choose Us</div>
+  <h2 class="section-title" style="color:var(--cream2);">From Farm to Your<br>Table with Care</h2>
+  <div class="why-grid reveal" id="whyGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-tag">Customer Love</div>
+  <h2 class="section-title">What Our Customers Say</h2>
+  <div class="testi-grid reveal" id="testiGrid"></div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="section-tag">Stay Connected</div>
+  <h2 class="section-title">Get Fresh Deals<br>Every Week</h2>
+  <p class="section-sub">Subscribe for exclusive recipes, farm updates, and special discounts delivered straight to your inbox.</p>
+  <div class="nl-form">
+    <input type="email" class="nl-input" id="nlEmail" placeholder="Enter your email address">
+    <button class="nl-btn" onclick="subscribe()">Subscribe</button>
+  </div>
+  <div class="nl-success" id="nlSuccess">🎉 Thank you! You're now part of the Milkwood family.</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="color:var(--cream2);margin-bottom:1rem;">🥛 Milk<span style="color:var(--gold);">wood</span></div>
+      <p>Bringing the goodness of the farm to your family's table since 2008. All natural, all organic, all delicious.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Fresh Milk</a></li>
+        <li><a href="#">Cheese</a></li>
+        <li><a href="#">Butter</a></li>
+        <li><a href="#">Yogurt</a></li>
+        <li><a href="#">Cream</a></li>
+        <li><a href="#">Ice Cream</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Farm</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Certifications</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Wholesale</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Milkwood Farms. All rights reserved.</p>
+    <p>🐄 Made with love on our organic farm</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="productModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-emoji" id="modalEmoji"></div>
+    <h3 id="modalName"></h3>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-price" id="modalPrice"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="addFromModal()">Add to Cart 🛒</button>
+      <button class="btn-secondary" onclick="closeModal()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =========== DATA ===========
+const categories = [
+  { name: 'Fresh Milk', icon: '🥛', count: 8, key: 'milk' },
+  { name: 'Cheese', icon: '🧀', count: 12, key: 'cheese' },
+  { name: 'Butter', icon: '🧈', count: 5, key: 'butter' },
+  { name: 'Yogurt', icon: '🍶', count: 9, key: 'yogurt' },
+  { name: 'Cream', icon: '🍦', count: 6, key: 'cream' },
+  { name: 'Ice Cream', icon: '🍨', count: 10, key: 'icecream' }
+];
+
+const products = [
+  { id:1, name:'Full Cream Milk', category:'milk', emoji:'🥛', desc:'Rich, creamy whole milk from our grass-fed cows. Pasteurized and homogenized for freshness.', price:89, rating:4.9, reviews:214, badge:'Bestseller', bg:'#E8F4FD' },
+  { id:2, name:'Aged Cheddar Block', category:'cheese', emoji:'🧀', desc:'Sharp, tangy aged cheddar matured for 12 months. Perfect for cooking or cheese boards.', price:349, oldPrice:420, rating:4.8, reviews:98, badge:'Sale', bg:'#FFF9E6' },
+  { id:3, name:'Organic Butter', category:'butter', emoji:'🧈', desc:'Slow-churned from fresh cream. Rich golden color with an unmistakably pure flavor.', price:149, rating:4.7, reviews:167, badge:'Organic', bg:'#FFFDE7' },
+  { id:4, name:'Greek Yogurt', category:'yogurt', emoji:'🍶', desc:'Thick, creamy strained yogurt packed with protein and live cultures. Made daily.', price:119, rating:4.9, reviews:342, badge:'New', bg:'#F3E5F5' },
+  { id:5, name:'Mozzarella Fresh', category:'cheese', emoji:'🫙', desc:'Silky fresh mozzarella hand-stretched and packed in brine. Melt-in-your-mouth texture.', price:229, rating:4.6, reviews:76, badge:'', bg:'#E8F5E9' },
+  { id:6, name:'Whipping Cream', category:'cream', emoji:'🍦', desc:'35% fat pure whipping cream. Whips up effortlessly into light, fluffy peaks.', price:189, rating:4.8, reviews:143, badge:'', bg:'#FCE4EC' },
+  { id:7, name:'Skim Milk', category:'milk', emoji:'🧊', desc:'Low-fat milk with all the nutrients. Great for health-conscious families.', price:69, rating:4.5, reviews:88, badge:'', bg:'#E3F2FD' },
+  { id:8, name:'Vanilla Ice Cream', category:'icecream', emoji:'🍨', desc:'Velvety vanilla ice cream made with real bourbon vanilla beans and farm cream.', price:279, rating:4.9, reviews:521, badge:'Bestseller', bg:'#FFF3E0' },
+  { id:9, name:'Salted Butter', category:'butter', emoji:'🫙', desc:'Lightly salted premium butter for spreading, baking, and everyday indulgence.', price:139, rating:4.7, reviews:112, badge:'', bg:'#FFF8E1' },
+  { id:10, name:'Strawberry Yogurt', category:'yogurt', emoji:'🍓', desc:'Creamy yogurt swirled with fresh strawberry compote. A fruity morning delight.', price:99, rating:4.6, reviews:89, badge:'New', bg:'#FCE4EC' },
+  { id:11, name:'Brie Cheese', category:'cheese', emoji:'🫕', desc:'Soft, velvety French-style brie with a buttery, mushroomy rind. Best served at room temp.', price:389, rating:4.7, reviews:54, badge:'', bg:'#FFF9C4' },
+  { id:12, name:'Chocolate Ice Cream', category:'icecream', emoji:'🍫', desc:'Dark Belgian chocolate ice cream churned with farm-fresh cream. Intensely rich.', price:299, oldPrice:349, rating:4.8, reviews:287, badge:'Sale', bg:'#EFEBE9' }
+];
+
+const whyUs = [
+  { icon: '🐄', title: 'Grass-Fed Cows', text: 'Our cows graze freely on certified organic pastures year-round, producing naturally richer, more nutritious milk.' },
+  { icon: '🌿', title: 'Certified Organic', text: 'No antibiotics, no hormones, no GMOs. Every product earns our organic certification through rigorous standards.' },
+  { icon: '⚡', title: 'Farm to Door Fast', text: 'Products are processed and packaged within hours of milking, ensuring maximum freshness when it arrives at your home.' },
+  { icon: '♻️', title: 'Eco Packaging', text: 'Our packaging is 100% biodegradable. We\'re committed to zero plastic in our supply chain by 2026.' }
+];
+
+const testimonials = [
+  { text: 'The milk tastes like what I remember from my childhood — creamy, rich, and absolutely pure. I\'ve switched permanently!', name: 'Priya Sharma', loc: 'Mumbai', stars: 5, init: 'PS' },
+  { text: 'Their cheddar is world-class. I\'ve tried hundreds of cheeses and Milkwood\'s aged block is genuinely exceptional. My family is obsessed.', name: 'Rahul Mehra', loc: 'Delhi', stars: 5, init: 'RM' },
+  { text: 'Greek yogurt so thick you could stand a spoon in it. Fresh, tangy, and packed with probiotics. My breakfast has been transformed!', name: 'Ananya Iyer', loc: 'Bengaluru', stars: 5, init: 'AI' },
+  { text: 'Delivery is always on time and everything arrives chilled perfectly. The vanilla ice cream is the best I\'ve ever had, no contest.', name: 'Vikram Nair', loc: 'Chennai', stars: 5, init: 'VN' },
+  { text: 'I love that everything is organic and the packaging is eco-friendly. It tastes great AND aligns with my values. Highly recommend!', name: 'Sneha Patel', loc: 'Pune', stars: 5, init: 'SP' },
+  { text: 'Running a bakery, quality matters enormously. Milkwood butter and cream have elevated my products to a whole new level. Thank you!', name: 'Arjun Kapoor', loc: 'Jaipur', stars: 5, init: 'AK' }
+];
+
+const marqueeItems = ['Farm Fresh Daily', '100% Organic', 'No Preservatives', 'Grass Fed Cows', 'Free Delivery Over ₹500', 'Certified Pure', 'Next Day Delivery'];
+
+// =========== STATE ===========
+let cart = [];
+let activeFilter = 'all';
+let currentProductId = null;
+let wishlisted = new Set();
+
+// =========== INIT ===========
+window.addEventListener('DOMContentLoaded', () => {
+  buildMarquee();
+  buildCategories();
+  buildFilters();
+  buildProducts(products);
+  buildWhy();
+  buildTestimonials();
+  setupScroll();
+});
+
+// =========== MARQUEE ===========
+function buildMarquee() {
+  const track = document.getElementById('marqueeTrack');
+  const doubled = [...marqueeItems, ...marqueeItems];
+  track.innerHTML = doubled.map(item => `<span class="marquee-item">${item} <span class="marquee-dot">✦</span></span>`).join('');
+}
+
+// =========== CATEGORIES ===========
+function buildCategories() {
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = categories.map((c, i) => `
+    <div class="cat-card" onclick="filterByCategory('${c.key}')" style="animation-delay:${i * 0.07}s">
+      <div class="cat-icon">${c.icon}</div>
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-count">${c.count} products</div>
+    </div>
+  `).join('');
+}
+
+function filterByCategory(key) {
+  document.querySelectorAll('.cat-card').forEach((c,i) => {
+    c.classList.toggle('active', categories[i].key === key);
+  });
+  activeFilter = key;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === key);
+  });
+  const filtered = products.filter(p => p.category === key);
+  buildProducts(filtered.length ? filtered : products);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+// =========== FILTERS ===========
+function buildFilters() {
+  const bar = document.getElementById('filterBar');
+  const filters = [
+    { key: 'all', label: 'All Products' },
+    { key: 'milk', label: '🥛 Milk' },
+    { key: 'cheese', label: '🧀 Cheese' },
+    { key: 'butter', label: '🧈 Butter' },
+    { key: 'yogurt', label: '🍶 Yogurt' },
+    { key: 'cream', label: '🍦 Cream' },
+    { key: 'icecream', label: '🍨 Ice Cream' }
+  ];
+  bar.innerHTML = filters.map(f => `
+    <button class="filter-btn ${f.key === 'all' ? 'active' : ''}" data-filter="${f.key}" onclick="filterProducts('${f.key}', this)">${f.label}</button>
+  `).join('');
+}
+
+function filterProducts(key, el) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter = key;
+  const filtered = key === 'all' ? products : products.filter(p => p.category === key);
+  buildProducts(filtered);
+}
+
+function sortProducts() {
+  const val = document.getElementById('sortSelect').value;
+  const filtered = activeFilter === 'all' ? [...products] : products.filter(p => p.category === activeFilter);
+  if (val === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+  else if (val === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+  else if (val === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+  buildProducts(filtered);
+}
+
+// =========== PRODUCTS ===========
+function buildProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = list.map((p, i) => `
+    <div class="product-card reveal" style="animation-delay:${i * 0.06}s">
+      <div class="product-img" style="background:${p.bg}">
+        ${p.badge ? `<div class="product-badge ${p.badge === 'New' ? 'new' : p.badge === 'Sale' ? 'sale' : ''}">${p.badge}</div>` : ''}
+        <div class="product-wishlist ${wishlisted.has(p.id) ? 'liked' : ''}" onclick="toggleWishlist(${p.id}, this)" title="Wishlist">
+          ${wishlisted.has(p.id) ? '❤️' : '🤍'}
+        </div>
+        <span style="font-size:4.5rem;">${p.emoji}</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating">
+          <span class="stars">${'★'.repeat(Math.floor(p.rating))}${p.rating % 1 >= 0.5 ? '½' : ''}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-bottom">
+          <div class="product-price">
+            ₹${p.price}
+            ${p.oldPrice ? `<span class="old-price">₹${p.oldPrice}</span>` : ''}
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button onclick="openModal(${p.id})" style="background:none;border:1px solid rgba(92,58,30,0.2);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all 0.2s;" title="Quick view" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='rgba(92,58,30,0.2)'">👁</button>
+            <button class="add-to-cart" id="addBtn${p.id}" onclick="addToCart(${p.id})" title="Add to cart">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Trigger reveal animation
+  setTimeout(() => {
+    grid.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }, 50);
+}
+
+// =========== CART ===========
+function addToCart(id, fromModal) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...p, qty: 1 });
+  }
+  updateCart();
+
+  const btn = document.getElementById('addBtn' + id);
+  if (btn) {
+    btn.classList.add('added');
+    btn.textContent = '✓';
+    setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 1500);
+  }
+
+  showToast(`${p.emoji} ${p.name} added to cart!`);
+  if (fromModal) closeModal();
+}
+
+function addFromModal() {
+  addToCart(currentProductId, true);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s, x) => s + x.qty, 0);
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+
+  document.getElementById('cartCount').textContent = count;
+  if (count > 0) {
+    document.getElementById('cartCount').classList.add('pop');
+    setTimeout(() => document.getElementById('cartCount').classList.remove('pop'), 300);
+  }
+
+  const itemsEl = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty"><div>🛒</div><p style="font-weight:500;color:var(--brown);margin-bottom:0.5rem;">Your cart is empty</p><p style="font-size:0.85rem;">Add some delicious dairy products!</p></div>`;
+    footer.style.display = 'none';
+  } else {
+    itemsEl.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-emoji">${item.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₹${item.price}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+        <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+      </div>
+    `).join('');
+    document.getElementById('cartTotal').textContent = `₹${total}`;
+    footer.style.display = 'block';
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('cartSidebar').classList.contains('open') ? 'hidden' : '';
+  updateCart();
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  showToast(`🎉 Order placed! Total: ₹${total}. Thank you!`);
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+// =========== WISHLIST ===========
+function toggleWishlist(id, el) {
+  if (wishlisted.has(id)) {
+    wishlisted.delete(id);
+    el.innerHTML = '🤍';
+    el.classList.remove('liked');
+    showToast('Removed from wishlist');
+  } else {
+    wishlisted.add(id);
+    el.innerHTML = '❤️';
+    el.classList.add('liked');
+    showToast('❤️ Added to wishlist!');
+  }
+}
+
+// =========== MODAL ===========
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  currentProductId = id;
+  document.getElementById('modalEmoji').textContent = p.emoji;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalDesc').textContent = p.desc + ' Sourced daily from our organic farm and delivered fresh.';
+  document.getElementById('modalPrice').textContent = `₹${p.price}` + (p.oldPrice ? ` (was ₹${p.oldPrice})` : '');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// =========== WHY & TESTI ===========
+function buildWhy() {
+  document.getElementById('whyGrid').innerHTML = whyUs.map(w => `
+    <div class="why-card">
+      <div class="why-icon">${w.icon}</div>
+      <div class="why-title">${w.title}</div>
+      <div class="why-text">${w.text}</div>
+    </div>
+  `).join('');
+}
+
+function buildTestimonials() {
+  document.getElementById('testiGrid').innerHTML = testimonials.map(t => `
+    <div class="testi-card">
+      <div class="testi-stars">${'★'.repeat(t.stars)}</div>
+      <p class="testi-text">"${t.text}"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">${t.init}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-loc">${t.loc}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// =========== NEWSLETTER ===========
+function subscribe() {
+  const email = document.getElementById('nlEmail').value.trim();
+  if (!email || !email.includes('@')) {
+    showToast('Please enter a valid email address');
+    return;
+  }
+  document.getElementById('nlSuccess').style.display = 'block';
+  document.getElementById('nlEmail').value = '';
+  showToast('🎉 Subscribed successfully!');
+}
+
+// =========== SCROLL ===========
+function setupScroll() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+        el.classList.add('visible');
+      }
+    });
+  });
+}
+
+// =========== NAV ===========
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// =========== TOAST ===========
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Init cart display
+updateCart();
+</script>
+</body>
+</html>
